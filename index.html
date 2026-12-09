@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mis XV años · Angelina</title>
+<meta property="og:title" content="Mis XV años · Angelina">
+<meta property="og:description" content="Estás invitado a una noche de luces, música y brillo.">
+<meta name="theme-color" content="#000000">
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Allura&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:'Brittany';font-display:swap;
+  src:local('Brittany Signature'),local('BrittanySignature'),local('Brittany'),
+      url('fonts/BrittanySignature.woff2') format('woff2'),url('fonts/BrittanySignature.ttf') format('truetype'),url('fonts/BrittanySignature.otf') format('opentype')}
+:root{--plata:#d9dbe6;--holo:linear-gradient(110deg,#e9ecff 0%,#9fb4ff 22%,#c59bff 42%,#8ef0ff 62%,#f3f3ff 80%,#b39cff 100%);
+  --sans:'Montserrat',system-ui,sans-serif;--script:'Brittany','Allura','Brush Script MT',cursive}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:#000;color:var(--plata);font-family:var(--sans);font-weight:300;line-height:1.6;overflow-x:hidden;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+body.bloqueado{overflow:hidden;height:100vh}
+#estrellas{position:fixed;inset:0;pointer-events:none;z-index:0}
+.estrella{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;opacity:0;animation:titila var(--d) ease-in-out infinite;animation-delay:var(--r)}
+@keyframes titila{0%,100%{opacity:0;transform:scale(.4)}50%{opacity:.9;transform:scale(1.3)}}
+main,header{position:relative;z-index:1}
+.holo{background:var(--holo);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:holo 7s linear infinite}
+@keyframes holo{to{background-position:-250% 0}}
+.bola-wrap{display:flex;flex-direction:column;align-items:center}
+.cuerda{width:2px;height:70px;background:linear-gradient(#000,#aaa)}
+@keyframes balanceo{0%,100%{transform:rotate(-2.5deg)}50%{transform:rotate(2.5deg)}}
+#puerta{position:fixed;inset:0;z-index:50;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;text-align:center;transition:opacity .9s,visibility .9s}
+#puerta.abierta{opacity:0;visibility:hidden}
+.btn{font-family:var(--sans);font-weight:600;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;border:1px solid rgba(255,255,255,.7);color:#fff;background:transparent;padding:13px 28px;border-radius:2px;cursor:pointer;text-decoration:none;display:inline-block;transition:transform .2s,background .2s,box-shadow .2s}
+.btn:active{transform:scale(.97)}
+.btn:hover{background:rgba(255,255,255,.12);box-shadow:0 0 22px rgba(170,170,255,.45)}
+.btn.lleno{background:#fff;color:#000;border-color:#fff}
+.btn.lleno:hover{background:#e9ecff}
+.btn[disabled]{opacity:.45;cursor:default;pointer-events:none}
+:focus-visible{outline:2px solid #9fb4ff;outline-offset:3px}
+section{padding:64px 24px;max-width:520px;margin:0 auto;text-align:center}
+.portada{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-top:200px}
+.sub{font-weight:400;font-size:.8rem;letter-spacing:.22em;text-transform:uppercase;color:#fff;margin-bottom:16px}
+.nombre{font-weight:300;font-size:clamp(2.6rem,13vw,4.2rem);letter-spacing:.06em;line-height:1;text-transform:uppercase;color:#fff;text-shadow:0 0 30px rgba(180,190,255,.35)}
+.portada h1{font-family:var(--script);font-weight:400;font-size:clamp(3.6rem,19vw,6rem);line-height:1;margin-top:-.1em;transform:rotate(-4deg);padding:0 .15em .1em}
+.cuenta{display:flex;justify-content:center;align-items:flex-start;gap:6px;margin-top:26px}
+.cuenta div{min-width:54px}
+.cuenta b{display:block;font-weight:300;font-size:2rem;color:#fff;line-height:1.1}
+.cuenta span{font-size:.62rem;letter-spacing:.08em;text-transform:uppercase;opacity:.85}
+.cuenta i{font-style:normal;font-size:1.8rem;color:#fff;font-weight:300;line-height:1.15}
+.baja{margin-top:34px;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;opacity:.6;animation:flota 2s ease-in-out infinite}
+@keyframes flota{50%{transform:translateY(8px)}}
+h2{font-weight:400;font-size:1.35rem;letter-spacing:.1em;text-transform:uppercase;color:#fff;margin-bottom:14px}
+.ico{width:58px;height:58px;stroke:#fff;fill:none;stroke-width:1.1;margin-bottom:14px}
+.frase{font-weight:300;font-size:1.15rem;line-height:1.8;color:#fff;letter-spacing:.02em}
+.dato{font-weight:400;font-size:1.05rem;letter-spacing:.06em;text-transform:uppercase;color:#fff}
+.nota{font-size:.82rem;letter-spacing:.04em;opacity:.8;margin-top:4px}
+.sep{height:1px;width:50%;margin:0 auto;background:linear-gradient(90deg,transparent,rgba(255,255,255,.45),transparent)}
+.dress{display:flex;justify-content:center;gap:22px;margin:18px 0 8px;flex-wrap:wrap}
+.dress div{width:120px;font-size:.78rem}
+.dress svg{width:50px;height:50px;stroke:#fff;fill:none;stroke-width:1.1;margin-bottom:6px}
+.paleta{display:flex;justify-content:center;gap:10px;margin-top:14px}
+.paleta i{width:24px;height:24px;border-radius:50%;border:1px solid rgba(255,255,255,.4)}
+.caja{border:1px solid rgba(255,255,255,.25);border-radius:6px;padding:26px 20px;background:rgba(255,255,255,.05)}
+.precio{font-weight:300;font-size:2.4rem;color:#fff;margin:4px 0 14px}
+.alias{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:12px;flex-wrap:wrap}
+.alias code{font-family:var(--sans);font-weight:600;letter-spacing:.05em;color:#fff;background:rgba(0,0,0,.5);border:1px dashed rgba(255,255,255,.5);padding:10px 16px;border-radius:4px}
+.aviso{font-size:.8rem;opacity:.75;margin-top:12px}
+/* formularios */
+.tarjeta{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);border-radius:8px;padding:22px 18px;text-align:left;margin-top:18px}
+label{display:block;font-weight:700;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:#fff;margin:18px 0 2px}
+input,select,textarea{width:100%;background:transparent;border:0;border-bottom:1px solid rgba(255,255,255,.55);color:#fff;font-family:var(--sans);font-size:.95rem;font-weight:300;padding:8px 0;border-radius:0;outline:none;appearance:none;-webkit-appearance:none}
+input:focus,select:focus,textarea:focus{border-bottom-color:#9fb4ff}
+select{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cpath d='M0 0h14L7 9z' fill='white'/%3E%3C/svg%3E") no-repeat right 4px center;text-transform:uppercase}
+select option{color:#000;text-transform:none}
+textarea{resize:vertical;min-height:60px}
+::placeholder{color:rgba(255,255,255,.4)}
+.inv h4{font-size:.72rem;font-weight:700;letter-spacing:.08em;margin-top:22px;color:#fff}
+.inv+.inv{border-top:1px solid rgba(255,255,255,.18);margin-top:22px}
+.entrada{display:flex;gap:0;flex-direction:column;align-items:stretch}
+#pista{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:6px}
+#pista::-webkit-scrollbar{display:none}
+#pista figure{flex:0 0 100%;scroll-snap-align:center;aspect-ratio:4/5;background:radial-gradient(circle at 30% 25%,#2a2a3c,#07070c)}
+#pista img{width:100%;height:100%;object-fit:cover;display:block}
+.ph{width:100%;height:100%;display:flex;align-items:center;justify-content:center}
+.ph svg{width:60px;height:60px;stroke:rgba(255,255,255,.5);fill:none;stroke-width:1.1}
+#puntos{display:flex;justify-content:center;gap:8px;margin-top:12px}
+#puntos i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.3);transition:.3s}
+#puntos i.on{background:#fff;transform:scale(1.3)}
+.cuelga{position:absolute;top:0;display:flex;flex-direction:column;align-items:center;transform-origin:top center;animation:balanceo var(--s,5s) ease-in-out infinite}
+.cuelga .cuerda{height:var(--l,60px);width:1px;background:linear-gradient(#000,#bbb)}
+canvas.disco{border-radius:50%;box-shadow:0 0 50px rgba(160,170,255,.4),0 0 120px rgba(190,130,255,.2)}
+header{position:relative}
+footer{padding:50px 24px 90px;text-align:center;font-weight:300;letter-spacing:.1em;text-transform:uppercase;font-size:.85rem;color:#fff}
+footer .holo{font-family:var(--script);font-size:3rem;text-transform:none;letter-spacing:0;display:block;margin-top:6px}
+.rev{opacity:0;transform:translateY(26px);transition:opacity .9s,transform .9s}
+.rev.ve{opacity:1;transform:none}
+#musica{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:40;width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.5);background:rgba(0,0,0,.65);color:#fff;font-size:1.2rem;cursor:pointer;display:none}
+#musica.on{display:block}
+#toast{position:fixed;left:50%;bottom:90px;transform:translate(-50%,20px);background:#fff;color:#000;font-weight:600;font-size:.8rem;padding:10px 18px;border-radius:999px;opacity:0;transition:.3s;z-index:60;pointer-events:none;max-width:90vw;text-align:center}
+#toast.ver{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rev{opacity:1;transform:none}}
+</style>
+</head>
+<body class="bloqueado">
+<div id="estrellas" aria-hidden="true"></div>
+
+<div id="puerta">
+  <div class="bola-wrap"><div class="cuerda"></div><canvas class="disco" data-s="150" data-v="1"></canvas></div>
+  <p class="sub" style="margin:0">Tenés una invitación</p>
+  <button class="btn" id="abrir">Abrir invitación</button>
+</div>
+
+<header>
+  <div class="cuelga" style="left:4%;--l:70px;--s:6s"><div class="cuerda"></div><canvas class="disco" data-s="118" data-v="1"></canvas></div>
+  <div class="cuelga" style="right:6%;--l:100px;--s:5s"><div class="cuerda"></div><canvas class="disco" data-s="82" data-v="-1.3"></canvas></div>
+  <div class="cuelga" style="left:46%;--l:24px;--s:7s"><div class="cuerda"></div><canvas class="disco" data-s="50" data-v="1.7"></canvas></div>
+  <section class="portada">
+    <p class="sub" id="etiqueta"></p>
+    <p class="nombre">Angelina</p>
+    <h1 class="holo">Mis XV años</h1>
+    <div class="cuenta">
+      <div><b id="cd">--</b><span>días</span></div><i>:</i>
+      <div><b id="ch">--</b><span>horas</span></div><i>:</i>
+      <div><b id="cm">--</b><span>minutos</span></div><i>:</i>
+      <div><b id="cs">--</b><span>segundos</span></div>
+    </div>
+    <p class="baja">Deslizá</p>
+  </section>
+</header>
+
+<main>
+  <section class="rev"><p class="frase" id="frase"></p></section>
+  <div class="sep"></div>
+
+  <section class="rev">
+    <svg class="ico" viewBox="0 0 64 64"><rect x="12" y="14" width="40" height="38" rx="3" transform="rotate(-4 32 33)"/><path d="M20 10v8M44 9v8M12 26h40" transform="rotate(-4 32 33)"/><path d="M30 33l4-2v16" stroke-linecap="round"/></svg>
+    <h2>¿Cuándo?</h2>
+    <p class="dato">Sábado 7 de agosto de 2027</p>
+    <p class="dato" id="horaTxt" style="margin-top:6px"></p>
+    <p class="nota" id="horaNota"></p>
+  </section>
+  <div class="sep"></div>
+
+  <section class="rev">
+    <svg class="ico" viewBox="0 0 64 64"><path d="M26 6h12M32 6v10"/><circle cx="32" cy="36" r="17"/><path d="M15 36h34M32 19v34M20 24c8 5 16 5 24 0M20 48c8-5 16-5 24 0M23 20c-4 9-4 19 0 28M41 20c4 9 4 19 0 28"/><path d="M8 28l5 2M8 36h5M8 44l5-2M56 28l-5 2M56 36h-5M56 44l-5-2"/></svg>
+    <h2>¿Dónde?</h2>
+    <p class="dato" id="lugar"></p>
+    <p class="nota" id="dir"></p>
+    <p style="margin-top:20px"><a class="btn" id="mapa" target="_blank" rel="noopener">Cómo llegar</a></p>
+  </section>
+  <div class="sep"></div>
+
+  <section class="rev">
+    <h2>Dress code</h2>
+    <p class="dato">Formal</p>
+    <div class="dress">
+      <div><svg viewBox="0 0 64 64"><path d="M22 6l10 8 10-8 8 10-6 6v36H20V22l-6-6z"/></svg><p>Camisa y pantalón</p></div>
+      <div><svg viewBox="0 0 64 64"><path d="M26 6h12l2 18 10 34H14l10-34z"/></svg><p>Vestido</p></div>
+    </div>
+    <p class="nota">Evitar colores crema, plata, azul y rosado</p>
+  </section>
+  <div class="sep"></div>
+
+  <section class="rev">
+    <div class="car"><div id="pista"></div><div id="puntos"></div></div>
+  </section>
+  <div class="sep"></div>
+
+  <section class="rev" id="seccionPago"></section>
+  <div class="sep"></div>
+
+  <section class="rev" id="confirmar">
+    <h2>Confirmá tu asistencia</h2>
+    <p class="nota" id="limite"></p>
+    <form class="tarjeta" id="form" novalidate>
+      <label for="cant">Número de personas a confirmar</label>
+      <select id="cant"></select>
+      <div id="invitados"></div>
+      <p style="text-align:center;margin-top:26px"><button class="btn lleno" type="submit">Enviar confirmación</button></p>
+      <p class="aviso" style="text-align:center">Se abre WhatsApp con tus datos. Solo tocá enviar.</p>
+      <div class="sep" style="margin:22px auto"></div>
+      <p style="text-align:center"><button class="btn" type="button" id="noVoy">No podré asistir</button></p>
+    </form>
+    <p class="aviso" id="limite2" style="opacity:1;color:#fff;margin-top:18px"></p>
+  </section>
+  <div class="sep"></div>
+
+  <section class="rev">
+    <svg class="ico" viewBox="0 0 64 64"><rect x="8" y="14" width="46" height="36" rx="2" transform="rotate(-3 31 32)"/><circle cx="31" cy="32" r="9" transform="rotate(-3 31 32)"/><path d="M42 20h6" transform="rotate(-3 31 32)"/></svg>
+    <h2>Quiero ver tus fotos</h2>
+    <p class="nota" style="margin-bottom:18px">Podés subir todas tus fotos del evento a mi álbum compartido</p>
+    <a class="btn lleno" id="album" target="_blank" rel="noopener">Ir al álbum</a>
+  </section>
+  <div class="sep"></div>
+
+  <section class="rev">
+    <svg class="ico" viewBox="0 0 64 64"><circle cx="32" cy="32" r="22"/><circle cx="32" cy="32" r="7"/><circle cx="32" cy="32" r="1.5"/><path d="M32 10c12 0 22 10 22 22" stroke-width="2.4"/></svg>
+    <h2>Playlist de la fiesta</h2>
+    <p class="nota">Tu canción ¡no puede faltar! Agregá tu sugerencia.</p>
+    <form class="tarjeta" id="formPl" novalidate style="background:#fff;border-color:#fff">
+      <label for="tema" style="color:#000;text-align:center">Sugerí tu canción</label>
+      <input id="tema" placeholder="Canción y artista" style="color:#000;border-bottom-color:#000;margin-bottom:16px">
+      <button class="btn lleno" type="submit" style="width:100%;background:#111;color:#fff;border-color:#111">Agregar a la playlist</button>
+      <p class="aviso" id="plLink" style="text-align:center;color:#000;display:none"></p>
+    </form>
+  </section>
+</main>
+
+<footer class="rev">Te espero para brillar juntos<span class="holo">Angelina</span></footer>
+
+<button id="musica" aria-label="Activar o pausar la música">♪</button>
+<audio id="audio" loop preload="none"></audio>
+<div id="toast"></div>
+
+<script>
+/* ============ EDITÁ SOLO ESTE BLOQUE ============ */
+const CFG = {
+  whatsapp: "5493435255538",   // número general (invitados, amigos y trasnoche)
+  alias: "sandrakohan",
+  titular: "Sandra Mabel Kohan",   // nombre del titular de la cuenta
+  frase: "Te invito a compartir esta noche tan especial, donde cada luz va a brillar un poco más con vos.",
+  lugar: "Sindicato Luz y Fuerza",
+  direccion: "Gualeguay 2341, Paraná",
+  mapa: "https://www.google.com/maps/search/?api=1&query=Sindicato+Luz+y+Fuerza+Gualeguay+2341+Paran%C3%A1",
+  limite: "7 de julio de 2027",  // fecha límite para confirmar (ajustala)
+  album: "",                      // link del Drive compartido cuando lo tengas
+  playlist: "",                   // opcional: link de una playlist colaborativa de Spotify
+  musica: "musica.mp3"
+};
+/* Versiones: ?tipo=familia | general | amigos | trasnoche */
+const TIPOS = {
+  familia:   { etiqueta:"Invitación familiar", wa:"5493434546297",  inicio:"2027-08-07T21:00:00-03:00", hora:"| 21:00 hs |", nota:"Llegar puntual", tarjeta:true,  precio:"$15.000" },
+  general:   { etiqueta:"", inicio:"2027-08-07T21:00:00-03:00", hora:"| 21:00 hs |", nota:"Llegar puntual", tarjeta:true,  precio:"$70.000" },
+  amigos:    { etiqueta:"Para mis amigos",      inicio:"2027-08-07T21:00:00-03:00", hora:"| 21:00 hs |", nota:"Llegar puntual", tarjeta:false },
+  trasnoche: { etiqueta:"Invitación trasnoche", inicio:"2027-08-08T00:30:00-03:00", hora:"| 00:30 hs |", nota:"Llegar puntual", tarjeta:true, precio:"$40.000" }
+};
+/* ================================================== */
+const q = new URLSearchParams(location.search).get("tipo");
+const T = TIPOS[q] || TIPOS.general;
+const $ = id => document.getElementById(id);
+const toast = m => { const t=$("toast"); t.textContent=m; t.classList.add("ver"); setTimeout(()=>t.classList.remove("ver"),2400); };
+const wa = txt => window.open("https://wa.me/"+(T.wa||CFG.whatsapp)+"?text="+encodeURIComponent(txt),"_blank");
+
+$("etiqueta").textContent = T.etiqueta; if(!T.etiqueta) $("etiqueta").style.display="none";
+$("frase").textContent = "“"+CFG.frase+"”";
+$("horaTxt").textContent = T.hora; $("horaNota").textContent = T.nota;
+$("lugar").textContent = CFG.lugar; $("dir").textContent = CFG.direccion; $("mapa").href = CFG.mapa;
+$("limite").textContent = "Antes del " + CFG.limite;
+$("limite2").innerHTML = "Fecha límite para confirmar: <b>"+CFG.limite+"</b><br>Es muy importante saber si asistís para confirmar tu lugar.";
+if (CFG.album) $("album").href = CFG.album; else { $("album").setAttribute("disabled",""); $("album").textContent = "Muy pronto"; }
+if (CFG.playlist){ const p=$("plLink"); p.style.display="block"; p.innerHTML='<a href="'+CFG.playlist+'" target="_blank" rel="noopener" style="color:#000">Abrir la playlist</a>'; }
+
+$("seccionPago").innerHTML = T.tarjeta
+  ? `<h2>Tu tarjeta</h2><div class="caja"><p>Valor de la tarjeta</p><p class="precio">${T.precio}</p><p>Podés abonarla por transferencia al alias:</p>
+     <div class="alias"><code>${CFG.alias}</code><button class="btn" type="button" data-alias>Copiar alias</button></div>
+     <p class="aviso">Titular de la cuenta: <b>${CFG.titular}</b></p><p class="aviso">Enviá el comprobante junto con tu confirmación.</p></div>`
+  : `<h2>Regalo</h2><div class="caja"><p>Tu presencia es lo más importante. Si querés hacerme un regalo, podés transferir a este alias:</p>
+     <div class="alias"><code>${CFG.alias}</code><button class="btn" type="button" data-alias>Copiar alias</button></div><p class="aviso">Titular de la cuenta: <b>${CFG.titular}</b></p></div>`;
+document.addEventListener("click", e => {
+  if (!e.target.matches("[data-alias]")) return;
+  const ok = () => toast("Alias copiado");
+  if (navigator.clipboard) navigator.clipboard.writeText(CFG.alias).then(ok, ok);
+  else { const i=document.createElement("input"); i.value=CFG.alias; document.body.appendChild(i); i.select(); document.execCommand("copy"); i.remove(); ok(); }
+});
+
+/* cuenta regresiva */
+const meta = new Date(T.inicio).getTime();
+(function tic(){
+  let d = Math.max(0, meta-Date.now());
+  const dd=Math.floor(d/864e5); d%=864e5; const h=Math.floor(d/36e5); d%=36e5;
+  $("cd").textContent=dd; $("ch").textContent=h; $("cm").textContent=Math.floor(d/6e4); $("cs").textContent=Math.floor(d%6e4/1e3);
+  setTimeout(tic,1000);
+})();
+
+/* ===== formulario de confirmación ===== */
+const COMIDAS = ["Ninguno","Vegetariano","Vegano","Sin TACC","Otro"];
+const form = $("form"), cant = $("cant"), box = $("invitados");
+for (let i=1;i<=8;i++) cant.add(new Option(i+(i===1?" persona":" personas"), i));
+function bloque(i){
+  const d = document.createElement("div"); d.className="inv";
+  d.innerHTML = `<h4>Invitado ${i}</h4>
+   <label>Nombre *</label><input data-k="nombre" autocomplete="off">
+   <label>Apellido *</label><input data-k="apellido" autocomplete="off">
+   <label>DNI *</label><input data-k="dni" inputmode="numeric" autocomplete="off">
+   <label>¿Algún requerimiento en la alimentación? *</label>
+   <select data-k="comida">${COMIDAS.map(c=>`<option>${c}</option>`).join("")}</select>
+   <input data-k="otra" placeholder="Contanos cuál" style="display:none">`;
+  d.querySelector("select").addEventListener("change", e => { d.querySelector('[data-k=otra]').style.display = e.target.value==="Otro"?"block":"none"; });
+  return d;
+}
+function ajustar(){ const n=+cant.value;
+  while (box.children.length < n) box.appendChild(bloque(box.children.length+1));
+  while (box.children.length > n) box.lastChild.remove(); }
+cant.addEventListener("change", ajustar); ajustar();
+const datos = () => [...box.children].map(d => { const g={}; d.querySelectorAll("[data-k]").forEach(el=>g[el.dataset.k]=el.value.trim()); return g; });
+form.addEventListener("submit", e => {
+  e.preventDefault(); const lista = datos();
+  for (let i=0;i<lista.length;i++){ const g=lista[i];
+    if (!g.nombre || !g.apellido) return toast("Completá nombre y apellido del invitado "+(i+1));
+    if (g.dni.replace(/\D/g,"").length<7) return toast("Revisá el DNI del invitado "+(i+1));
+    if (g.comida==="Otro" && !g.otra) return toast("Contanos el requerimiento del invitado "+(i+1));
+  }
+  let m = `¡Hola! Confirmo mi asistencia a los XV de Angelina 🪩\n${T.etiqueta?"Invitación: "+T.etiqueta+"\n":""}Personas: ${lista.length}\n`;
+  lista.forEach((g,i) => { m += `\nInvitado ${i+1}: ${g.nombre} ${g.apellido}\nDNI: ${g.dni}\nAlimentación: ${g.comida==="Otro"?g.otra:g.comida}\n`; });
+  wa(m);
+});
+$("noVoy").addEventListener("click", () => {
+  const g = datos()[0], n = (g.nombre+" "+g.apellido).trim();
+  wa("Hola, lamentablemente no podré asistir a los XV de Angelina.\nMi nombre: "+n);
+});
+
+/* ===== carrusel de fotos (fotos/1.jpg, 2.jpg, 3.jpg) ===== */
+const pista=$("pista"), puntos=$("puntos");
+const CAM='<div class="ph"><svg viewBox="0 0 64 64"><rect x="8" y="14" width="46" height="36" rx="2" transform="rotate(-3 31 32)"/><circle cx="31" cy="32" r="9" transform="rotate(-3 31 32)"/></svg></div>';
+for (let i=1;i<=3;i++){
+  const f=document.createElement("figure"), im=new Image();
+  im.alt="Foto "+i; im.loading="lazy"; im.src="fotos/"+i+".jpg"; im.onerror=()=>{ f.innerHTML=CAM; };
+  f.appendChild(im); pista.appendChild(f); puntos.appendChild(document.createElement("i"));
+}
+const marcar=()=>{ const n=Math.round(pista.scrollLeft/pista.clientWidth); [...puntos.children].forEach((d,k)=>d.classList.toggle("on",k===n)); return n; };
+pista.addEventListener("scroll", marcar); marcar();
+if (!matchMedia("(prefers-reduced-motion:reduce)").matches){
+  const auto=setInterval(()=>pista.scrollTo({left:((marcar()+1)%3)*pista.clientWidth,behavior:"smooth"}),4000);
+  pista.addEventListener("pointerdown",()=>clearInterval(auto),{once:true});
+}
+
+/* ===== playlist ===== */
+$("formPl").addEventListener("submit", e => {
+  e.preventDefault(); const t = $("tema").value.trim();
+  if (!t) return toast("Escribí canción y artista");
+  wa("🎵 Sugerencia para la playlist de los XV de Angelina:\n"+t); $("tema").value="";
+});
+
+/* ===== bolas disco giratorias (canvas) ===== */
+const LAT=14, LON=28, discos=[...document.querySelectorAll("canvas.disco")];
+discos.forEach(c=>{ const S=+c.dataset.s, d=Math.min(devicePixelRatio||1,2);
+  c.width=c.height=S*d; c.style.width=c.style.height=S+"px"; c.x=c.getContext("2d"); c.x.scale(d,d);
+  c.sd=Array.from({length:LAT*LON},()=>Math.random()*6.28); });
+function pinta(c,t){
+  const x=c.x,S=+c.dataset.s,R=S/2-1,C=S/2,st=Math.PI/LAT,a=t*.0004*(+c.dataset.v||1);
+  x.clearRect(0,0,S,S); x.fillStyle="#07070c"; x.beginPath(); x.arc(C,C,R,0,7); x.fill();
+  x.lineWidth=.7; x.strokeStyle="#050508";
+  for(let i=0;i<LAT;i++){
+    const a0=-Math.PI/2+i*st, a1=a0+st, m=a0+st/2, cm=Math.cos(m), sm=Math.sin(m);
+    for(let j=0;j<LON;j++){
+      const o0=j*st+a, o1=o0+st, oc=o0+st/2;
+      const nz=cm*Math.cos(oc); if(nz<.03) continue;
+      const nx=cm*Math.sin(oc), luz=Math.max(0,-.45*nx-.55*sm+.7*nz);
+      const sp=Math.pow(Math.max(0,Math.sin(a*7+c.sd[i*LON+j]*4)),16);
+      const h=[220,265,200,240][(i+j)%4];
+      x.fillStyle=`hsl(${h},${sp>.15?70:18}%,${Math.min(95,16+luz*52+sp*50+nz*10)}%)`;
+      x.beginPath();
+      x.moveTo(C+R*Math.cos(a0)*Math.sin(o0), C-R*Math.sin(a0));
+      x.lineTo(C+R*Math.cos(a0)*Math.sin(o1), C-R*Math.sin(a0));
+      x.lineTo(C+R*Math.cos(a1)*Math.sin(o1), C-R*Math.sin(a1));
+      x.lineTo(C+R*Math.cos(a1)*Math.sin(o0), C-R*Math.sin(a1));
+      x.closePath(); x.fill(); x.stroke();
+    }
+  }
+  const g=x.createRadialGradient(C*.75,C*.7,R*.05,C,C,R);
+  g.addColorStop(0,"rgba(255,255,255,.28)"); g.addColorStop(.55,"rgba(0,0,0,0)"); g.addColorStop(1,"rgba(0,0,0,.6)");
+  x.fillStyle=g; x.beginPath(); x.arc(C,C,R,0,7); x.fill();
+}
+const quieto = matchMedia("(prefers-reduced-motion:reduce)").matches;
+(function bucle(t){ discos.forEach(c=>pinta(c,t||0)); if(!quieto) requestAnimationFrame(bucle); })(0);
+
+/* ===== confeti propio (no depende de librerías externas) ===== */
+function confeti(){
+  const cv=document.createElement("canvas"); cv.style.cssText="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:100";
+  document.body.appendChild(cv);
+  const x=cv.getContext("2d"), W=cv.width=innerWidth, H=cv.height=innerHeight, ps=[];
+  const col=["#ffffff","#d9dbe6","#9fb4ff","#c59bff","#8ef0ff"];
+  const rafaga=(px,py,n,ang,abre)=>{ for(let i=0;i<n;i++){ const r=(ang+(Math.random()-.5)*abre)*Math.PI/180, v=9+Math.random()*11;
+    ps.push({x:px,y:py,vx:Math.cos(r)*v,vy:-Math.sin(r)*v,w:5+Math.random()*6,h:3+Math.random()*4,r:Math.random()*6,vr:(Math.random()-.5)*.4,c:col[i%5],o:Math.random()<.3,t:0}); } };
+  rafaga(W/2,H*.6,160,90,110);
+  setTimeout(()=>{ rafaga(0,H*.75,90,60,60); rafaga(W,H*.75,90,120,60); },250);
+  (function f(){ x.clearRect(0,0,W,H); let vivos=0;
+    for(const p of ps){ p.vx*=.99; p.vy+=.3; p.x+=p.vx; p.y+=p.vy; p.r+=p.vr; p.t++;
+      if(p.y<H+20 && p.t<280){ vivos++; x.save(); x.globalAlpha=Math.min(1,(280-p.t)/60); x.translate(p.x,p.y); x.rotate(p.r); x.fillStyle=p.c;
+        if(p.o){ x.beginPath(); x.arc(0,0,p.w/2,0,7); x.fill(); } else x.fillRect(-p.w/2,-p.h/2,p.w,p.h); x.restore(); } }
+    if(vivos) requestAnimationFrame(f); else cv.remove(); })();
+}
+
+/* estrellas, scroll, apertura */
+for (let i=0;i<38;i++){ const s=document.createElement("span"); s.className="estrella";
+  s.style.cssText=`left:${Math.random()*100}%;top:${Math.random()*100}%;--d:${2+Math.random()*3}s;--r:${Math.random()*4}s`; $("estrellas").appendChild(s); }
+const io = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting){ x.target.classList.add("ve"); io.unobserve(x.target); } }), {threshold:.12});
+document.querySelectorAll(".rev").forEach(el => io.observe(el));
+const audio=$("audio"), btnM=$("musica");
+if (CFG.musica){ audio.src=CFG.musica; btnM.classList.add("on"); }
+btnM.addEventListener("click", () => { if (audio.paused){ audio.play(); btnM.style.opacity=1; } else { audio.pause(); btnM.style.opacity=.5; } });
+$("abrir").addEventListener("click", () => {
+  $("puerta").classList.add("abierta"); document.body.classList.remove("bloqueado");
+  if (CFG.musica) audio.play().catch(()=>{});
+  confeti();
+});
+</script>
+</body>
+</html>
